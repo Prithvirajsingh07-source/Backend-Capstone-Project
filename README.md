@@ -80,18 +80,14 @@ npm run dev    # Runs on http://localhost:5173
 
 ## Deployment Guide (Render + Vercel)
 
-### Deploy Backend on Render
+### Deploy Backend on Render (Free)
 1. Push this repository to GitHub.
-2. Go to [Render](https://render.com) -> **New +** -> **Web Service**.
-3. Connect your GitHub repo and set **Root Directory** to `backend`.
-4. **Build Command**: `npm install`
-5. **Start Command**: `npm start`
-6. Add Environment Variables:
-   - `PORT`: `5000`
-   - `MONGO_URI`: Your MongoDB Atlas connection string
-   - `JWT_SECRET`: Strong random secret key
-   - `CLIENT_URL`: Your Vercel frontend URL (e.g., `https://your-app.vercel.app`)
-7. Copy your live Render URL (e.g., `https://smart-lms-api.onrender.com`).
+2. In [Render](https://render.com), select **New +** -> **Blueprint** and connect this repository.
+3. Render reads `render.yaml` and creates the `smart-lms-api` web service on the Free plan. Enter your MongoDB Atlas connection string when prompted for `MONGO_URI`; `JWT_SECRET` is generated automatically.
+4. Ensure your Atlas network access settings allow connections from Render. A local MongoDB address such as `127.0.0.1` is not reachable by Render.
+5. After the service is healthy, copy its URL (e.g., `https://smart-lms-api.onrender.com`).
+
+Free web services may spin down after inactivity and take some time to respond on the next request.
 
 ### Deploy Frontend on Vercel
 1. Go to [Vercel](https://vercel.com) -> **Add New Project**.
